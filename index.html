@@ -1043,7 +1043,15 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
      after that click (and the page reload it causes) it stays open for this visit */
   var playEl = $("#play"), locked = true;
   function unlock() { if (!locked) return; locked = false; playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); if (frameVis && !introDone) armIntro(); }
-  try { if (sessionStorage.getItem("tf_demo_open") === "1") { locked = false; playEl.classList.remove("locked"); } } catch (err) {}
+  // the demo stays open for 5 minutes after the Live Addon Demo click, then the overlay comes back
+  var OPEN_MS = 5 * 60 * 1000, relockT;
+  function relock() { if (locked) return; locked = true; playEl.classList.add("locked"); $("#gate").removeAttribute("aria-hidden"); try { sessionStorage.removeItem("tf_demo_open"); } catch (err) {} }
+  function relockIn(ms) { clearTimeout(relockT); relockT = setTimeout(relock, Math.max(0, ms)); }
+  try {
+    var openedAt = +sessionStorage.getItem("tf_demo_open") || 0, left = openedAt + OPEN_MS - Date.now();
+    if (left > 0 && left <= OPEN_MS) { locked = false; playEl.classList.remove("locked"); $("#gate").setAttribute("aria-hidden", "true"); relockIn(left); }
+    else sessionStorage.removeItem("tf_demo_open");
+  } catch (err) {}
   var S = 1, uid = 0, st;
   function mk(t) { return { key: String(++uid), type: t, color: null, pinned: false }; }
   function fresh() { st = { tabs: START.map(mk), active: 0, closed: [], headers: true, menuFor: null, saved: {} }; }
@@ -1468,9 +1476,9 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     var url = liveBtn.href;
     e.preventDefault();
     // the demo opens after the reload (not before), and the page jumps to it
-    try { sessionStorage.setItem("tf_demo_open", "1"); sessionStorage.setItem("tf_jump", "try"); } catch (err) {}
+    try { sessionStorage.setItem("tf_demo_open", String(Date.now())); sessionStorage.setItem("tf_jump", "try"); } catch (err) {}
     try { window.top.location.href = url; }
-    catch (err) { unlock(); window.open(url, "_blank", "noopener"); }
+    catch (err) { unlock(); relockIn(OPEN_MS); window.open(url, "_blank", "noopener"); }
   });
 
   /* =====================================================================
