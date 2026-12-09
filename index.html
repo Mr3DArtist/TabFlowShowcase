@@ -1531,16 +1531,16 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     function fmt(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
     function seekTo(e) { var r = tr.getBoundingClientRect(), k = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration) { v.currentTime = k * v.duration; paint(); } }
     function paint() { if (!v.duration) return; var k = v.currentTime / v.duration * 100; bar.style.width = tri.style.width = k + "%"; vt.textContent = fmt(v.currentTime); tr.setAttribute("aria-valuenow", Math.round(k)); }
-    tr.addEventListener("pointerdown", function (e) { drag = true; tr.classList.add("drag"); tr.setPointerCapture(e.pointerId); if (v.preload === "none") v.preload = "auto"; seekTo(e); });
+    tr.addEventListener("pointerdown", function (e) { drag = true; tr.classList.add("drag"); tr.setPointerCapture(e.pointerId); ensure(v); seekTo(e); });
     tr.addEventListener("pointermove", function (e) { if (drag) seekTo(e); });
     tr.addEventListener("pointerup", function () { drag = false; tr.classList.remove("drag"); });
     tr.addEventListener("pointercancel", function () { drag = false; tr.classList.remove("drag"); });
     tr.addEventListener("keydown", function (e) { if (!v.duration) return; var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + d)); paint(); } });
-    $(".pp", a).addEventListener("click", function () { if (v.paused) { v._user = false; tryPlay(v); } else { v._user = true; v.pause(); } });
-    v.poster = "clips/" + c.v + ".jpg"; v.src = "clips/" + c.v + ".mp4"; v.setAttribute("aria-label", c.h);
+    $(".pp", a).addEventListener("click", function () { ensure(v); if (v.paused) { v._user = false; tryPlay(v); } else { v._user = true; v.pause(); } });
+    v._name = c.v; v.setAttribute("aria-label", c.h);   // poster and video are loaded later, in page order
     v._seen = false; v._user = false;
     v.addEventListener("timeupdate", function () { if (!drag) paint(); });
-    v.addEventListener("click", function () { if (v.paused) { v._user = false; tryPlay(v); } else { v._user = true; v.pause(); } });
+    v.addEventListener("click", function () { ensure(v); if (v.paused) { v._user = false; tryPlay(v); } else { v._user = true; v.pause(); } });
     v.addEventListener("play", function () { box.classList.remove("paused"); a.classList.add("playing"); });
     v.addEventListener("pause", function () { box.classList.toggle("paused", v._user); if (!v._user) a.classList.remove("playing"); });
     $(".big", a).addEventListener("click", function () { openBig(v); });
@@ -1549,12 +1549,27 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   }); }
   buildClips(CH, $("#clips"));
   buildClips(PR, $("#pclips"));
+  /* clips load one at a time, top to bottom, after the page itself has loaded. A clip the visitor scrolls to
+     (or clicks) loads straight away; the queue then carries on from the first clip still waiting. */
+  var qBusy = null;
+  function ensure(v, then) {
+    if (v._ld) { if (then) then(); return; }
+    v._ld = true; v.poster = "clips/" + v._name + ".jpg"; v.preload = "auto"; v.src = "clips/" + v._name + ".mp4";
+    var done = false, fin = function () { if (done) return; done = true; clearTimeout(t); v.removeEventListener("canplaythrough", fin); v.removeEventListener("error", fin); if (then) then(); };
+    var t = setTimeout(fin, 10000);
+    v.addEventListener("canplaythrough", fin); v.addEventListener("error", fin);
+  }
+  function nextClip() {
+    if (qBusy) return;
+    for (var i = 0; i < vids.length; i++) if (!vids[i]._ld) { qBusy = vids[i]; ensure(qBusy, function () { qBusy = null; nextClip(); }); return; }
+  }
+  if (document.readyState === "complete") nextClip(); else window.addEventListener("load", nextClip);
   /* only the most visible clip plays (at least half of it on screen) */
   function syncAll() {
     var best = null;
     vids.forEach(function (v) { if ((v._r || 0) >= 0.5 && (!best || v._r > best._r)) best = v; });
     vids.forEach(function (v) {
-      if (v === best && !v._user && !document.hidden && !(lb && lb.open)) { if (v.paused) tryPlay(v); }
+      if (v === best && !v._user && !document.hidden && !(lb && lb.open)) { ensure(v); if (v.paused) tryPlay(v); }
       else if (!v.paused) v.pause();
     });
   }
@@ -1567,6 +1582,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   /* lightbox */
   var lb = $("#lb"), lbv = $("#lbv");
   function openBig(v) {
+    ensure(v);
     var src = v.currentSrc || v.src;
     if (!lb || typeof lb.showModal !== "function") { window.open(src, "_blank", "noopener"); return; }
     var t = v.currentTime || 0; v.pause();
