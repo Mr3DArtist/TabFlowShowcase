@@ -26,10 +26,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 [id]{scroll-margin-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-/* inside the Superhive iframe the page paints no background of its own: the store's shows through (owner) */
-html.is-embedded,html.is-embedded body{background:transparent}
-a{color:var(--cyan)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}a{color:var(--cyan)}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
@@ -459,7 +456,8 @@ section.hero{margin-top:calc(-1 * var(--toph,146px));padding-top:calc(var(--toph
 .tfw{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:clip;-webkit-mask-image:linear-gradient(transparent,#000 110px,#000 calc(100% - 110px),transparent);mask-image:linear-gradient(transparent,#000 110px,#000 calc(100% - 110px),transparent)}
 /* the canvas is only ever one screen tall: it sticks to the top of the view while its section scrolls past */
 .tabfield{position:sticky;top:0;display:block;width:100%;height:min(100vh,100%);pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease);
-  -webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 42%,rgba(0,0,0,.08) 0%,rgba(0,0,0,.14) 60%,#000 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 42%,rgba(0,0,0,.08) 0%,rgba(0,0,0,.14) 60%,#000 100%)}
+  /* owner: the tabs must be easy to see; they stay a little softer only right behind the text */
+  -webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 42%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.6) 60%,#000 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 42%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.6) 60%,#000 100%)}
 .tabfield.on{opacity:1}
 section>.wrap{position:relative;z-index:1}
 section{overflow-x:clip}section[id]{scroll-margin-top:150px}
@@ -945,8 +943,8 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
       var hot = s.hot, ty0 = (SH - TH) / 2;
       // frosted bar
       rr(0, 0, s.w, SH, 11);
-      ctx.fillStyle = "rgba(20,23,30," + (0.62 + hot * 0.15).toFixed(3) + ")"; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255," + (0.08 + hot * 0.12).toFixed(3) + ")"; ctx.stroke();
+      ctx.fillStyle = "rgba(34,38,48," + (0.78 + hot * 0.12).toFixed(3) + ")"; ctx.fill();         // lighter than the page so it reads
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255," + (0.16 + hot * 0.12).toFixed(3) + ")"; ctx.stroke();
       ctx.fillStyle = "rgba(255,255,255,.05)"; rr(10, 0.5, s.w - 20, 1, 0.5); ctx.fill();          // top sheen
       ctx.font = FONT; ctx.textBaseline = "middle";
       for (var k = 0; k < s.tabs.length; k++) {
@@ -966,7 +964,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
         var gi = ctx.createLinearGradient(x + 10, cy - 5, x + 20, cy + 5);
         gi.addColorStop(0, rgba(c[0], on ? 1 : 0.7)); gi.addColorStop(1, rgba(c[1], on ? 1 : 0.7));
         ctx.fillStyle = gi; rr(x + 10, cy - 5, 10, 10, 3); ctx.fill();
-        ctx.fillStyle = on ? "rgba(244,247,252,.92)" : "rgba(214,222,236," + (0.5 + hot * 0.2).toFixed(3) + ")";
+        ctx.fillStyle = on ? "rgba(244,247,252,.92)" : "rgba(214,222,236," + (0.68 + hot * 0.2).toFixed(3) + ")";
         ctx.fillText(t.name, x + 27, cy + 0.5);
         if (on) {
           var qx = x + t.w - 13, q = 3;
@@ -999,7 +997,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
         s.oy += (dy / dl * push - s.oy) * Math.min(1, dt * 6);
         s.hot += (near - s.hot) * Math.min(1, dt * 5);
         ctx.save();
-        ctx.globalAlpha = Math.min(1, 0.3 + 0.55 * z + s.hot * 0.35);
+        ctx.globalAlpha = Math.min(1, 0.45 + 0.55 * z + s.hot * 0.35);
         var q = z / s.k;
         ctx.setTransform(0, q, -q, 0, cx + s.ox + sw / 2, cy + s.oy - sh / 2);
         ctx.drawImage(s.sp, -1, -1);
