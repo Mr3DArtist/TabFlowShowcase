@@ -482,6 +482,17 @@ section{overflow-x:clip}section[id]{scroll-margin-top:150px}
 .glow:hover::after{opacity:1}
 .clip>*{position:relative;z-index:1}
 .ft>*{position:relative;z-index:1}
+/* features as one list: a single panel, a row per feature, icon on the left */
+.feat{display:block;max-width:860px;margin:34px auto 0;padding:6px;border-radius:20px;background:linear-gradient(180deg,#17181d,#121317);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.feat .ft{display:grid;grid-template-columns:44px 1fr;column-gap:18px;align-items:start;padding:16px 18px;border-radius:14px;background:none;box-shadow:none}
+.feat .ft+.ft{border-top:1px solid rgba(255,255,255,.055)}
+.feat .ft:hover+.ft,.feat .ft:hover{border-top-color:transparent}
+.feat .ft:hover{background:rgba(255,255,255,.028);box-shadow:none}
+.feat .ft::before{left:0;right:auto;top:14px;bottom:14px;width:2px;height:auto;border-radius:2px;background:var(--acc)}
+.feat .ft .fi{grid-row:span 2;margin-bottom:0}
+.feat .ft h3{align-self:end;margin-top:1px}
+.feat .ft p{margin-top:4px}
+@media (max-width:480px){.feat .ft{grid-template-columns:38px 1fr;column-gap:14px;padding:14px 12px}.feat .ft .fi{width:38px;height:38px}}
 
 /* ---------- preferences clips ---------- */
 .where{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:18px;padding:8px 14px;border-radius:12px;font-size:13.5px;color:#cfd6e2;background:rgba(198,164,255,.07);box-shadow:inset 0 0 0 1px rgba(198,164,255,.22)}
@@ -566,7 +577,6 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
       <a class="btn" href="https://superhivemarket.com/products/tabflow?utm_source=tfpage&amp;ref=473&amp;utm_content=hero_button" target="_top">Get TabFlow
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="meta"><span>Saved with your .blend</span></div>
   </div>
 </section>
 
@@ -740,7 +750,7 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   <div class="wrap" style="position:relative">
     <h2 id="cta-h" class="rv">Give every editor <span class="grad">tabs.</span></h2>
     <p class="rv">One tap of Ctrl, and your Blender layout works like a browser.</p>
-    <a class="btn rv" href="https://superhivemarket.com/creators/mr3d?ref=473" target="_blank" rel="noopener noreferrer">Get TabFlow</a>
+    <a class="btn rv" href="https://superhivemarket.com/products/tabflow?utm_source=tfpage&amp;ref=473&amp;utm_content=cta_button" target="_top">Get TabFlow</a>
   </div>
 </section>
 
