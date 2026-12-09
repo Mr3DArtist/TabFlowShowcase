@@ -379,11 +379,7 @@ section.hero{margin-top:calc(-1 * var(--toph,146px));padding-top:calc(var(--toph
   transition:box-shadow .5s var(--ease)}
 .clip-head h3,.clip-pts li{transition:color .5s var(--ease)}
 .clip-head h3{transition:opacity .5s var(--ease)}
-.clip:not(.playing):not(:hover) .clip-head h3{opacity:.62}
-.clip:not(.playing):not(:hover) .clip-pts li{color:#7f8590}
-/* clips that are not playing sit a little darker: a plain dark layer that fades, no filters */
-.vbox::after{content:"";position:absolute;inset:0;background:rgba(8,9,12,.42);pointer-events:none;transition:opacity .5s var(--ease)}
-.clip.playing .vbox::after,.clip:hover .vbox::after{opacity:0}
+/* every clip stays at full brightness, playing or not (owner: no greying out) */
 .clip.playing{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 34%,transparent)}
 .clip-head{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:start;margin-bottom:18px}
 .clip-n{font-size:46px;line-height:.9;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:transparent;
@@ -523,7 +519,7 @@ section{overflow-x:clip}section[id]{scroll-margin-top:150px}
 /* clips without a card: the video spans the column and fades out at its edges */
 .clip,.clip.playing{padding:0;border-radius:0;background:none;box-shadow:none}
 .clip .vbox{border-radius:0;background:none;box-shadow:none}
-.clip .vbox video,.clip .vbox::after,.clip .vbox>.bar{
+.clip .vbox video,.clip .vbox>.bar{
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);
   mask-composite:intersect}
