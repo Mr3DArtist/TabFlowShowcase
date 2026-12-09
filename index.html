@@ -42,7 +42,7 @@ p{margin:0}
 .grad{background:linear-gradient(100deg,#fff 0%,#9fd2ff 35%,#6fd6ff 55%,#c6a4ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* every heading and title: one gradient running across the whole line (static, so it costs nothing to keep on screen) */
 h2,.clip-head h3,.fx h3,.ft h3{display:block;width:fit-content;max-width:100%;background:linear-gradient(100deg,#fff 0%,#9fd2ff 35%,#6fd6ff 58%,#c6a4ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.center h2,.cta h2{margin-left:auto;margin-right:auto}
+.center h2,.cta h2,.dh h2{margin-left:auto;margin-right:auto}
 h2 .grad,.clip-head h3 .grad,.fx h3 .grad,.ft h3 .grad{background:none;color:transparent}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 7px;border-radius:6px;font:600 12.5px Inter,sans-serif;color:#eee;vertical-align:1px;
@@ -553,6 +553,11 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
 <!-- ============================== HERO + PLAYGROUND ============================== -->
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="aurora" id="aurora" aria-hidden="true"></div><canvas class="tabfield" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+  <script>/* registered before the strip loads, so its first height message is never missed */
+  window.addEventListener("message", function (e) {
+    var d = e.data, f = document.getElementById("mr3dp");
+    if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
+  });</script>
   <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
   <div class="wrap center">
     <h1 id="h1"><span class="ln"><span>Every Blender editor.</span></span><span class="ln"><span class="grad">Now with tabs.</span></span></h1>
@@ -967,10 +972,6 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     window.addEventListener("resize", resized); if (window.ResizeObserver) new ResizeObserver(resized).observe(box);
     cv._tf = { running: function () { return run; } };
   }
-  window.addEventListener("message", function (e) {
-    var d = e.data, f = document.getElementById("mr3dp");
-    if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
-  });
   $$("canvas.tabfield").forEach(function (c) { try { tabField(c); } catch (e) { /* decoration only: never block the page */ } });
 
   /* floating top bar: shrinks once you leave the hero; a pill slides to the section you're reading */
