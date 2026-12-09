@@ -39,11 +39,11 @@ p{margin:0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;background:rgba(111,214,255,.08);box-shadow:inset 0 0 0 1px rgba(111,214,255,.22)}
 .lead{color:var(--dim);font-size:clamp(16px,2vw,18.5px);max-width:60ch;margin-top:14px}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
-.grad{background:linear-gradient(100deg,#fff 0%,#9fd2ff 35%,#6fd6ff 55%,#c6a4ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* every heading and title: one gradient running across the whole line (static, so it costs nothing to keep on screen) */
-h2,.clip-head h3,.fx h3,.ft h3{display:block;width:fit-content;max-width:100%;background:linear-gradient(100deg,#fff 0%,#9fd2ff 35%,#6fd6ff 58%,#c6a4ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{color:var(--cyan)}
+/* headings and titles: solid white, the accent part solid cyan (owner: no gradient text) */
+h2,.clip-head h3,.fx h3,.ft h3{display:block;width:fit-content;max-width:100%;color:#fff}
 .center h2,.cta h2,.dh h2{margin-left:auto;margin-right:auto}
-h2 .grad,.clip-head h3 .grad,.fx h3 .grad,.ft h3 .grad{background:none;color:transparent}
+h2 .grad,.clip-head h3 .grad,.fx h3 .grad,.ft h3 .grad{color:var(--cyan)}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 7px;border-radius:6px;font:600 12.5px Inter,sans-serif;color:#eee;vertical-align:1px;
   background:linear-gradient(180deg,#3d3f44,#2b2d31);border:1px solid #4b4e54;border-bottom-width:3px;white-space:nowrap}
@@ -493,6 +493,20 @@ section{overflow-x:clip}section[id]{scroll-margin-top:150px}
 .feat .ft h3{align-self:end;margin-top:1px}
 .feat .ft p{margin-top:4px}
 @media (max-width:480px){.feat .ft{grid-template-columns:38px 1fr;column-gap:14px;padding:14px 12px}.feat .ft .fi{width:38px;height:38px}}
+/* features as separate outlined cards, numbered like the clip cards: outlined digits that fill with the accent on hover */
+.feat{display:grid;grid-template-columns:1fr;gap:12px;padding:0;background:none;box-shadow:none;border-radius:0}
+.feat .ft{grid-template-columns:auto 1fr;column-gap:22px;align-items:center;padding:20px 24px;border-radius:20px;
+  background:#131418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.feat .ft+.ft{border-top:0}
+.feat .ft:hover{background:#131418;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 34%,transparent)}
+.feat .ft::before{display:none}
+.ft-n{grid-row:span 2;font-size:40px;line-height:.9;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:transparent;
+  -webkit-text-stroke:1.2px rgba(255,255,255,.22);transition:color .4s var(--ease),-webkit-text-stroke-color .4s}
+.feat .ft:hover .ft-n{color:var(--acc);-webkit-text-stroke-color:transparent}
+.feat .ft h3{display:flex;align-items:center;gap:10px;align-self:end}
+.feat .ft h3 .fi{width:26px;height:26px;border-radius:8px;margin:0;flex:0 0 auto;background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.feat .ft h3 .fi svg{width:15px;height:15px}
+@media (max-width:480px){.feat .ft{column-gap:14px;padding:16px 14px;border-radius:16px}.ft-n{font-size:30px}}
 
 /* ---------- preferences clips ---------- */
 .where{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:18px;padding:8px 14px;border-radius:12px;font-size:13.5px;color:#cfd6e2;background:rgba(198,164,255,.07);box-shadow:inset 0 0 0 1px rgba(198,164,255,.22)}
@@ -710,18 +724,18 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">Everything in 1.1.1</div><h2 id="f-h">Small addon. <span class="grad">Lots of tabs.</span></h2></div>
     <div class="feat">
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></div><h3>Tap or hold Ctrl</h3><p>Works only over a header, so Ctrl+Z and Ctrl+S stay yours. Pick another key in the addon preferences.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></div><h3>Blender's own search</h3><p>The ＋ button opens a Blender search popup with every editor type and its icon.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Every editor type</h3><p>3D Viewport to Spreadsheet, plus node editors from other addons. Open the same type as often as you like.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"/></svg></div><h3>Drag and drop</h3><p>Drag along the row to reorder, or onto another editor's row to move the tab there.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>Colours and pins</h3><p>Any colour per tab from Blender's colour picker. A pinned tab can't be closed by accident.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></div><h3>Presets</h3><p>Save a row under a name, then load it onto any editor, replacing its tabs or adding to them.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></div><h3>Reopen and tidy</h3><p>Reopen Tab, Close Others, Close Duplicates and Change Editor Type, all in the right click menu.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg></div><h3>Saved in the .blend</h3><p>Tabs, colours and pins come back when you open the file.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></div><h3>Painted glass tabs</h3><p>Glass tabs with each editor's own icon, in your theme. Five colour slots to make them yours.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-button"/></svg></div><h3>Classic button mode</h3><p>Prefer the classic look? Switch the tabs to ordinary Blender buttons. Compact Tabs fits more in a row.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-keyboard"/></svg></div><h3>Keyboard friendly</h3><p><span class="kbd">F</span> or <span class="kbd">.</span> over a row flashes the current tab. <span class="kbd">Wheel</span> scrolls a crowded row.</p></div>
-      <div class="ft glow rv"><div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></div><h3>New in 1.1.1</h3><p>Fixed: after opening a file, the tabs could draw but ignore clicks. They now take clicks straight away.</p></div>
+      <div class="ft glow rv"><span class="ft-n">01</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span>Tap or hold Ctrl</h3><p>Works only over a header, so Ctrl+Z and Ctrl+S stay yours. Pick another key in the addon preferences.</p></div>
+      <div class="ft glow rv"><span class="ft-n">02</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span>Blender's own search</h3><p>The ＋ button opens a Blender search popup with every editor type and its icon.</p></div>
+      <div class="ft glow rv"><span class="ft-n">03</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg></span>Every editor type</h3><p>3D Viewport to Spreadsheet, plus node editors from other addons. Open the same type as often as you like.</p></div>
+      <div class="ft glow rv"><span class="ft-n">04</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drag"/></svg></span>Drag and drop</h3><p>Drag along the row to reorder, or onto another editor's row to move the tab there.</p></div>
+      <div class="ft glow rv"><span class="ft-n">05</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></span>Colours and pins</h3><p>Any colour per tab from Blender's colour picker. A pinned tab can't be closed by accident.</p></div>
+      <div class="ft glow rv"><span class="ft-n">06</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>Presets</h3><p>Save a row under a name, then load it onto any editor, replacing its tabs or adding to them.</p></div>
+      <div class="ft glow rv"><span class="ft-n">07</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></span>Reopen and tidy</h3><p>Reopen Tab, Close Others, Close Duplicates and Change Editor Type, all in the right click menu.</p></div>
+      <div class="ft glow rv"><span class="ft-n">08</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg></span>Saved in the .blend</h3><p>Tabs, colours and pins come back when you open the file.</p></div>
+      <div class="ft glow rv"><span class="ft-n">09</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></span>Painted glass tabs</h3><p>Glass tabs with each editor's own icon, in your theme. Five colour slots to make them yours.</p></div>
+      <div class="ft glow rv"><span class="ft-n">10</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-button"/></svg></span>Classic button mode</h3><p>Prefer the classic look? Switch the tabs to ordinary Blender buttons. Compact Tabs fits more in a row.</p></div>
+      <div class="ft glow rv"><span class="ft-n">11</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-keyboard"/></svg></span>Keyboard friendly</h3><p><span class="kbd">F</span> or <span class="kbd">.</span> over a row flashes the current tab. <span class="kbd">Wheel</span> scrolls a crowded row.</p></div>
+      <div class="ft glow rv"><span class="ft-n">12</span><h3><span class="fi"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span>New in 1.1.1</h3><p>Fixed: after opening a file, the tabs could draw but ignore clicks. They now take clicks straight away.</p></div>
     </div>
   </div>
 </section>
