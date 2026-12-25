@@ -548,6 +548,57 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
   .vl i{animation:none}
   .top .wrap::before,.top .wrap:hover::before{animation:none;opacity:0}
 }
+
+/* ---------- SPECIAL OFFER, right below the products strip (from the owner's Auto Face MoCap Pro page) ---------- */
+.hero .mr3dp{margin-bottom:14px}
+.offer{position:relative;z-index:2;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(1076px,100% - 24px);min-height:206px;margin:0 auto 48px;padding:16px 24px;border-radius:20px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;column-gap:clamp(14px,3vw,38px);scroll-margin-top:150px;
+  border:1px solid rgba(0,150,255,.34);box-shadow:0 12px 32px -16px rgba(0,150,255,.45);
+  background:radial-gradient(88% 60% at 0% 0%,rgba(56,224,255,.5) 0%,rgba(0,178,255,.42) 20%,rgba(0,150,255,.32) 38%,rgba(0,112,235,.22) 54%,rgba(0,74,195,.12) 68%,rgba(0,40,140,0) 90%),
+    radial-gradient(88% 60% at 100% 0%,rgba(56,224,255,.26) 0%,rgba(0,150,255,.15) 40%,rgba(0,74,195,.04) 74%,rgba(0,40,140,0) 88%),rgba(10,13,20,.86)}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6) 1.1px,transparent 1.5px) 0 0/10px 10px;
+  -webkit-mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%);mask-image:radial-gradient(46% 110% at 0% 0%,#000,transparent 78%),radial-gradient(46% 110% at 100% 0%,#000,transparent 78%)}
+/* the same dots with a slow wave of light through them (from the owner's Auto Face MoCap Pro card), drawn at 24 fps */
+.of-wave{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}
+.offer.waving .of-wave{display:block}.offer.waving::before{display:none}
+.offer a{color:inherit;text-decoration:none}
+.of-copy{display:block;padding-left:6px;min-width:0}
+.of-title{display:block;font-size:clamp(17px,2.3vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.of-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
+.of-prices[hidden]{display:none}
+.of-prices s{color:#aeb9c9;font-size:18px}
+.of-prices s:empty{display:none}
+.of-prices b{color:#37c9ff;font-size:clamp(30px,4.6vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.1;text-shadow:0 2px 14px rgba(0,150,255,.4)}
+.of-mid{display:grid;justify-items:stretch;gap:5px;text-align:center;width:268px;max-width:100%}
+.of-kick{font-size:17px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff;line-height:1.2;margin-bottom:4px;padding-left:.2em}
+.of-btn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:44px;padding:5px 14px;border-radius:999px;border:2px dashed rgba(0,150,255,.6);
+  background:rgba(8,24,44,.72);cursor:pointer;transition:border-color .2s,background .2s}
+.of-btn:hover,.of-btn:focus-visible{border-color:#37c9ff;background:rgba(0,80,150,.55)}
+.offer a:focus-visible{border-radius:14px}.offer .of-btn:focus-visible{border-radius:999px}
+.of-disc{font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.of-lab{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#dbe4ef}
+.of-code{display:none;font-size:17px;font-weight:800;letter-spacing:.06em;color:#fff;user-select:all}
+.offer.shown .of-code{display:inline}.offer.shown .of-lab{display:none}
+.of-cp{position:relative;overflow:hidden;padding:3px 12px;border-radius:999px;background:#37c9ff;color:#042438;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.of-hint{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--dim)}
+.of-valid{justify-self:center;padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600;color:#eef3f9}
+.of-note{margin:2px 0 0;font-size:13px;line-height:1.4;color:#eef3f9}
+/* the girl stands on the card's bottom edge: the margins cancel the card's own padding */
+.of-media{display:block;justify-self:end;align-self:end;width:100%;max-width:240px;min-width:0;margin:-16px -8px -16px 0}
+.of-media img{display:block;width:100%;height:auto}
+/* the shine and the attention pulse: a few passes each time the card comes into view, and on hover; never endless */
+.of-btn::after,.of-cp::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 40%,rgba(255,255,255,.85) 70%,transparent 70%);transform:translateX(-170%) skewX(-20deg)}
+@keyframes ofShine{0%{transform:translateX(-170%) skewX(-20deg)}40%,100%{transform:translateX(340%) skewX(-20deg)}}
+@keyframes ofPulse{0%,48%,100%{scale:1;box-shadow:0 0 0 0 transparent}16%,24%{scale:1.045;box-shadow:0 0 0 3px #42ceff,0 0 20px rgba(34,163,255,.75)}40%{scale:1;box-shadow:0 0 0 9px rgba(66,206,255,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .offer.go .of-btn::after,.offer.go .of-cp::after{animation:ofShine 3s linear 4}
+  .offer.go .of-btn{animation:ofPulse 2.5s ease-in-out 4}
+  .offer .of-btn:hover::after,.offer .of-btn:hover .of-cp::after{animation:ofShine 1.6s linear 1}
+}
+@media (max-width:700px){
+  .offer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:14px;padding:18px 14px}
+  .of-copy{padding:0}.of-prices{justify-content:center}.of-mid{order:-1}.of-media{justify-self:center;margin:0 0 -18px}
+}
 </style>
 </head>
 <body>
@@ -606,6 +657,27 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     if (f && d && d.type === "mr3d-products:height" && e.source === f.contentWindow && d.height > 0) f.style.height = Math.ceil(d.height) + "px";
   });</script>
   <div class="mr3dp"><iframe id="mr3dp" src="https://mr3dartist.github.io/mr3d-products" title="More addons by Mr3D" scrolling="no" allowtransparency="true"></iframe></div>
+  <!-- SPECIAL OFFER. Edit it here only. Prices without the dollar sign; leave both empty to show the discount instead. -->
+  <script id="offerSettings" type="application/json">
+  { "title": "Limited Time OFFER", "discount": "37% Off", "regularPrice": "16", "salePrice": "10.08", "couponCode": "mr3dbf37", "expiry": "Valid through December 27, 2026" }
+  </script>
+  <aside class="offer" id="offer" aria-label="Special offer">
+    <canvas class="of-wave" id="ofWave" aria-hidden="true"></canvas>
+    <a class="of-copy" href="https://superhivemarket.com/products/tabflow?utm_source=tabflow&amp;ref=473&amp;utm_content=offer_text" target="_top">
+      <span class="of-title" id="ofTitle"></span>
+      <span class="of-prices" id="ofPrices"><s id="ofOld"></s><b id="ofNew"></b></span>
+    </a>
+    <div class="of-mid">
+      <div class="of-kick">Special Offer</div>
+      <a class="of-btn" id="ofBtn" href="https://superhivemarket.com/products/tabflow?utm_source=tabflow&amp;ref=473&amp;utm_content=offer_coupon" target="_top">
+        <span class="of-disc" id="ofDisc"></span><span class="of-lab">Coupon</span><span class="of-code" id="ofCode"></span><span class="of-cp" id="ofCp">Copy</span>
+      </a>
+      <p class="of-hint" id="ofHint" role="status">Click to copy the code.</p>
+      <div class="of-valid" id="ofValid"></div>
+      <p class="of-note">Click <strong>Copy</strong>, then paste in the checkout box.</p>
+    </div>
+    <a class="of-media" href="https://superhivemarket.com/products/tabflow?utm_source=tabflow&amp;ref=473&amp;utm_content=offer_clip" target="_top" aria-label="TabFlow on Superhive"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/offer_girl_still.webp"><img id="ofGirl" src="img/offer_girl.webp" alt="" width="453" height="391" decoding="async"></picture></a>
+  </aside>
   <div class="wrap center">
     <h1 id="h1"><span class="ln"><span>Every Blender editor.</span></span><span class="ln"><span class="grad">Now with tabs.</span></span></h1>
     <p class="sub">Tap <span class="kbd">Ctrl</span> over any header and it becomes a row of tabs. Keep the Shader Editor, UV Editor and Graph Editor in the same spot and switch with a click. The rest of your layout never moves.</p>
@@ -1018,6 +1090,87 @@ dialog.lb .close{position:absolute;top:10px;right:10px;width:38px;height:38px;bo
     window.addEventListener("resize", resized); if (window.ResizeObserver) new ResizeObserver(resized).observe(box);
     cv._tf = { running: function () { return run; } };
   }
+  /* =====================================================================
+     SPECIAL OFFER card (from the owner's Auto Face MoCap Pro page). All values come from
+     #offerSettings in the markup. One click copies the code, shows it, then opens the store in
+     the same tab. If the copy fails nothing opens, and the code stays there to copy by hand.
+     ===================================================================== */
+  (function () {
+    var card = $("#offer"), S; if (!card) return;
+    try { S = JSON.parse($("#offerSettings").textContent); } catch (e) { card.hidden = true; return; }
+    $("#ofTitle").textContent = S.title; $("#ofDisc").textContent = S.discount; $("#ofCode").textContent = S.couponCode; $("#ofValid").textContent = S.expiry;
+    var priced = S.regularPrice && S.salePrice;
+    $("#ofOld").textContent = priced ? "$" + S.regularPrice : ""; $("#ofNew").textContent = priced ? "$" + S.salePrice : S.discount;
+    var btn = $("#ofBtn"), cp = $("#ofCp"), hint = $("#ofHint"), KEY = "tf_coupon_until", SHOW = 25000, busy = false, tm = 0, rest = hint.textContent;
+    btn.setAttribute("aria-label", "Copy the " + S.discount + " coupon code and open the store");
+    function reveal(until) {                                   // the code stays readable for 25 s, also after the store page reloads
+      clearTimeout(tm); var left = until - Date.now();
+      if (!(left > 0 && left <= SHOW)) { card.classList.remove("shown"); cp.textContent = "Copy"; hint.textContent = rest; return; }
+      card.classList.add("shown"); tm = setTimeout(function () { reveal(0); }, left);
+    }
+    function start() { var u = Date.now() + SHOW; try { sessionStorage.setItem(KEY, String(u)); } catch (e) {} reveal(u); }
+    try { reveal(+sessionStorage.getItem(KEY) || 0); } catch (e) {}
+    window.addEventListener("pageshow", function (e) { if (e.persisted) busy = false; });
+    function sync() {
+      var t = document.createElement("textarea"), ok = false; t.value = S.couponCode; t.readOnly = true; t.style.cssText = "position:fixed;top:0;left:-9999px";
+      document.body.appendChild(t); t.focus({ preventScroll: true }); t.select(); try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); btn.focus({ preventScroll: true }); return ok;
+    }
+    function done(ok) {
+      start();
+      if (!ok) { busy = false; cp.textContent = "Copy"; hint.textContent = "Copy was blocked. Select the code and press Ctrl+C.";
+        try { var r = document.createRange(), s = getSelection(); r.selectNodeContents($("#ofCode")); s.removeAllRanges(); s.addRange(r); } catch (e) {} return; }
+      cp.textContent = "Copied";
+      try { sessionStorage.setItem("tf_jump", "offer"); } catch (e) {}
+      setTimeout(function () {
+        try { window.top.location.href = btn.href; } catch (e) {}
+        setTimeout(function () { busy = false; try { sessionStorage.removeItem("tf_jump"); } catch (e) {} }, 4000);
+      }, 100);
+    }
+    btn.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); if (busy) return; busy = true;
+      if (sync()) return done(true);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.couponCode).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+    onView(card, function (v) { card.classList.toggle("go", v); }, { threshold: 0 });   // the shine plays when the card comes into view
+  })();
+
+  /* OFFER CARD: a wave of light travels through its dots, and the dots near the pointer light up. The dots
+     never move. The band passes one period (160 px) in 3.6 s; 24 fps, only on screen; the plain dots stay
+     (CSS) under reduced motion. */
+  (function () {
+    var cv = $("#ofWave"), card = $("#offer"); if (!cv || !card || reduce) return;
+    var g = cv.getContext("2d"), dpr = 1, W = 0, H = 0, dots, base, band, spot, vis = false, raf = 0, last = 0, mx = 0, my = 0, near = 0, over = false;
+    function sheet(w, h) { var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+    function build() {
+      dpr = Math.min(1.5, window.devicePixelRatio || 1); W = card.clientWidth; H = card.clientHeight; if (!W || !H) return; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      dots = sheet(W * dpr, H * dpr); var d = dots.getContext("2d"); d.scale(dpr, dpr); d.fillStyle = "rgba(255,255,255,.96)"; d.beginPath();
+      for (var y = 5; y < H; y += 10) for (var x = 5; x < W; x += 10) { d.moveTo(x + 1.3, y); d.arc(x, y, 1.3, 0, 6.3); } d.fill();
+      var m = sheet(W * dpr, H * dpr), q = m.getContext("2d");                       // the two corner fades of the card
+      [0, 1].forEach(function (s) { q.setTransform(W * dpr * .52, 0, 0, H * dpr * 1.25, s * W * dpr, 0); var r = q.createRadialGradient(0, 0, 0, 0, 0, .78); r.addColorStop(0, "#000"); r.addColorStop(1, "transparent"); q.fillStyle = r; q.fillRect(-2, -2, 4, 4); });
+      base = sheet(W * dpr, H * dpr); d = base.getContext("2d"); d.drawImage(dots, 0, 0); d.globalCompositeOperation = "destination-in"; d.drawImage(m, 0, 0);
+      band = sheet((W + 160) * dpr, 1); d = band.getContext("2d"); d.scale(dpr, 1); for (x = 0; x < W + 160; x += 160) { var l = d.createLinearGradient(x, 0, x + 160, 0); l.addColorStop(0, "rgba(0,0,0,.15)"); l.addColorStop(.5, "#000"); l.addColorStop(1, "rgba(0,0,0,.15)"); d.fillStyle = l; d.fillRect(x, 0, 160, 1); }
+      spot = sheet(326 * dpr, 326 * dpr);
+    }
+    function draw(t) {
+      if (!dots) return; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0);
+      g.globalCompositeOperation = "destination-in"; g.drawImage(band, Math.round((1 - (t / 3600) % 1) * 160 * dpr), 0, cv.width, 1, 0, 0, cv.width, cv.height);
+      near += ((over ? 1 : 0) - near) * .25; if (near < .02) return;
+      var s = spot.getContext("2d"), z = spot.width, r = s.createRadialGradient(z / 2, z / 2, 0, z / 2, z / 2, z / 2), x = Math.round(mx * dpr - z / 2), y = Math.round(my * dpr - z / 2); r.addColorStop(0, "#000"); r.addColorStop(1, "transparent");
+      s.globalCompositeOperation = "source-over"; s.clearRect(0, 0, z, z); s.drawImage(dots, -x, -y); s.globalCompositeOperation = "destination-in"; s.fillStyle = r; s.fillRect(0, 0, z, z);
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = .8 * near; g.drawImage(spot, x, y); g.globalAlpha = 1;
+    }
+    function loop(t) { raf = 0; if (!vis || document.hidden) return; if (t - last >= 40) { last = t; draw(t); } raf = requestAnimationFrame(loop); }
+    function go() { if (!raf && vis && !document.hidden) raf = requestAnimationFrame(loop); }
+    card.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; var r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; over = true; }, { passive: true });
+    card.addEventListener("pointerleave", function () { over = false; });
+    build(); card.classList.add("waving"); draw(0);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (card.clientWidth !== W || card.clientHeight !== H) { build(); draw(performance.now()); } }).observe(card);
+    if (hasIO) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(card); else { vis = true; go(); }
+    document.addEventListener("visibilitychange", go);
+  })();
+
   $$("canvas.tabfield").forEach(function (c) { try { tabField(c); } catch (e) { /* decoration only: never block the page */ } });
 
   /* floating top bar: shrinks once you leave the hero; a pill slides to the section you're reading */
